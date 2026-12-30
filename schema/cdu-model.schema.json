@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cducompare.com/schemas/open-cdu-specs/v1/cdu-model.schema.json",
+  "title": "Open CDU Specification Record (30-Field Standard)",
+  "description": "Vendor-neutral thermal, hydraulic, mechanical, and provenance schema for standalone data center Coolant Distribution Units (CDUs), maintained by CDUCompare (https://cducompare.com/methodology/).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vendor",
+    "parent_company",
+    "model",
+    "product_family",
+    "heat_rejection_type",
+    "deployment_form",
+    "rated_capacity_kw_vendor_stated",
+    "atd_reference_medium",
+    "atd_c",
+    "atd_test_condition",
+    "is_same_basis_comparable",
+    "max_rack_density_kw",
+    "fws_inlet_temp_range_c",
+    "ashrae_w_class",
+    "ambient_air_inlet_temp_range_c",
+    "ashrae_air_class",
+    "airflow_cfm_or_m3h",
+    "aux_power_kw",
+    "tcs_supply_temp_range_c",
+    "max_flow_rate_lpm",
+    "available_external_head_kpa",
+    "max_working_pressure_bar",
+    "wetted_materials",
+    "supported_coolants",
+    "connection_type",
+    "redundancy",
+    "dimensions_mm_or_u",
+    "availability_status",
+    "source_pdf_url",
+    "verified_date"
+  ],
+  "properties": {
+    "vendor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Standalone CDU manufacturer name."
+    },
+    "parent_company": {
+      "type": ["string", "null"],
+      "description": "Parent corporation where applicable (e.g., Schneider Electric for Motivair, Eaton for Boyd Thermal)."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact manufacturer model designation or SKU."
+    },
+    "product_family": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Manufacturer product series name."
+    },
+    "heat_rejection_type": {
+      "type": "string",
+      "enum": ["L2L", "L2A", "L2R", "Two-Phase-DTC"],
+      "description": "Primary heat rejection topology: Liquid-to-Liquid (L2L), Liquid-to-Air (L2A), Liquid-to-Refrigerant (L2R), or Two-Phase Direct-to-Chip."
+    },
+    "deployment_form": {
+      "type": "string",
+      "enum": ["In-Rack", "In-Row", "Perimeter-Skid"],
+      "description": "Physical installation envelope."
+    },
+    "rated_capacity_kw_vendor_stated": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Immutable vendor-stated headline cooling capacity in kW."
+    },
+    "atd_reference_medium": {
+      "type": "string",
+      "enum": ["FWS_water", "ambient_air_db", "refrigerant"],
+      "description": "Primary reference medium used to define Approach Temperature Difference (ATD)."
+    },
+    "atd_c": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Approach Temperature Difference in degrees Celsius at the vendor-stated rating point, or null if unpublished."
+    },
+    "atd_test_condition": {
+      "type": ["string", "null"],
+      "description": "Published ATD rating condition string, including secondary operating points (e.g., 'X kW @ Y°C ATD') and rated dT_TCS where stated."
+    },
+    "is_same_basis_comparable": {
+      "type": "boolean",
+      "description": "True if and only if heat_rejection_type is L2L, atd_reference_medium is FWS_water, and atd_c is a positive finite number."
+    },
+    "max_rack_density_kw": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Vendor-stated maximum single-rack power density supported (kW), if published."
+    },
+    "fws_inlet_temp_range_c": {
+      "type": ["string", "null"],
+      "description": "Primary Facility Water System (FWS) inlet temperature envelope in °C."
+    },
+    "ashrae_w_class": {
+      "type": ["string", "null"],
+      "description": "Applicable ASHRAE liquid cooling class (W17–W45 / W+)."
+    },
+    "ambient_air_inlet_temp_range_c": {
+      "type": ["string", "null"],
+      "description": "Ambient white-space dry-bulb air inlet range in °C (L2A units)."
+    },
+    "ashrae_air_class": {
+      "type": ["string", "null"],
+      "description": "Applicable ASHRAE air thermal guideline class (A1–A4)."
+    },
+    "airflow_cfm_or_m3h": {
+      "type": ["string", "null"],
+      "description": "Nominal condenser airflow in CFM and/or m³/h (L2A units)."
+    },
+    "aux_power_kw": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Nominal or maximum auxiliary pump/fan electrical input power in kW."
+    },
+    "tcs_supply_temp_range_c": {
+      "type": ["string", "null"],
+      "description": "Secondary Technology Cooling System (TCS) supply temperature range in °C."
+    },
+    "max_flow_rate_lpm": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Maximum or nominal rated secondary coolant flow rate in liters per minute (LPM)."
+    },
+    "available_external_head_kpa": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Available external pump differential pressure head at nominal flow in kPa."
+    },
+    "max_working_pressure_bar": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Maximum secondary loop working pressure in bar."
+    },
+    "wetted_materials": {
+      "type": ["string", "null"],
+      "description": "Published wetted loop alloys, elastomers, and filtration micron rating."
+    },
+    "supported_coolants": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "Manufacturer-approved secondary heat-transfer fluids."
+    },
+    "connection_type": {
+      "type": ["string", "null"],
+      "description": "Primary and secondary fluid connection standard and orientation."
+    },
+    "redundancy": {
+      "type": ["string", "null"],
+      "description": "Pump, fan, power feed, and controller redundancy architecture."
+    },
+    "dimensions_mm_or_u": {
+      "type": ["string", "null"],
+      "description": "Physical envelope in rack units (U) and/or H×W×D millimeters."
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": ["Shipping", "Pre-Order", "Discontinued", "Acquired-Rebranded"],
+      "description": "Commercial shipping lifecycle status."
+    },
+    "source_pdf_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Publicly accessible manufacturer PDF datasheet or OCP specification URL."
+    },
+    "verified_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO-8601 UTC date when the source datasheet was verified."
+    }
+  }
+}
